@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { EMBED_SERVERS, EmbedServer, getEmbedUrl } from "@/lib/embedSources";
-import { Tv2, RotateCcw, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { Tv2, RotateCcw, ChevronDown, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 
@@ -29,7 +29,7 @@ export function CinemaPlayer({
   nextLabel,
   prevLabel,
 }: CinemaPlayerProps) {
-  const [server, setServer] = useState<EmbedServer>("vidlink");
+  const [server, setServer] = useState<EmbedServer>("vidsrccc");
   const [loading, setLoading] = useState(true);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const playerContainerRef = useRef<HTMLDivElement>(null);
@@ -40,7 +40,7 @@ export function CinemaPlayer({
     setLoading(true);
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1800);
+    }, 1200);
     return () => clearTimeout(timer);
   }, [embedUrl]);
 
@@ -49,7 +49,7 @@ export function CinemaPlayer({
     if (iframeRef.current) {
       iframeRef.current.src = embedUrl;
     }
-    setTimeout(() => setLoading(false), 1500);
+    setTimeout(() => setLoading(false), 1000);
   };
 
   const scrollToMore = () => {
@@ -73,14 +73,26 @@ export function CinemaPlayer({
                 key={s.id}
                 onClick={() => setServer(s.id)}
                 className={cn(
-                  "flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-200",
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-200",
                   server === s.id
-                    ? "bg-[#E50914] border-[#E50914] text-white shadow-lg shadow-[#E50914]/30"
-                    : "border-white/15 text-white/60 hover:border-white/40 hover:text-white bg-white/5"
+                    ? "bg-[#E50914] border-[#E50914] text-white shadow-lg shadow-[#E50914]/30 scale-105"
+                    : "border-white/15 text-white/70 hover:border-white/40 hover:text-white bg-white/5"
                 )}
               >
                 <Tv2 size={13} />
                 <span>{s.label}</span>
+                {s.badge && (
+                  <span
+                    className={cn(
+                      "text-[10px] px-1.5 py-0.2 rounded-full font-medium ml-0.5",
+                      server === s.id
+                        ? "bg-white/20 text-white"
+                        : "bg-white/10 text-white/60"
+                    )}
+                  >
+                    {s.badge}
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -88,7 +100,7 @@ export function CinemaPlayer({
           {/* Reload Stream Button */}
           <button
             onClick={handleReload}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/15 text-white/70 hover:text-white hover:border-white/30 bg-white/5 transition-all text-xs font-medium active:scale-95 shadow-md"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/15 text-white/70 hover:text-white hover:border-white/30 bg-white/5 transition-all text-xs font-medium active:scale-95 shadow-md ml-auto"
             title="Reload Stream"
           >
             <RotateCcw size={13} className="text-[#E50914]" />
@@ -102,7 +114,7 @@ export function CinemaPlayer({
           {loading && (
             <div className="absolute inset-0 bg-[#0B0F19]/80 backdrop-blur-sm pointer-events-none flex flex-col items-center justify-center gap-3 rounded-xl z-10 transition-opacity duration-300">
               <div className="w-12 h-12 rounded-full border-4 border-[#E50914] border-t-transparent animate-spin" />
-              <p className="text-white/60 text-xs font-semibold">Connecting stream...</p>
+              <p className="text-white/60 text-xs font-semibold">Connecting ultra-fast stream...</p>
             </div>
           )}
 
@@ -135,11 +147,30 @@ export function CinemaPlayer({
             className="absolute inset-0 w-full h-full border-0"
             allowFullScreen
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture; accelerometer; gyroscope"
-            referrerPolicy="origin"
             title={title || "CineVault Player"}
             onLoad={() => setLoading(false)}
             style={{ background: "#0B0F19" }}
           />
+        </div>
+
+        {/* Server Troubleshooting helper bar */}
+        <div className="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-white/60">
+          <div className="flex items-center gap-2">
+            <Sparkles size={14} className="text-[#E50914] shrink-0" />
+            <span>
+              Stream not playing? Click <strong>Server 2, Server 3, Server 4, or Server 5</strong> above to switch immediately.
+            </span>
+          </div>
+          <button
+            onClick={() => {
+              const curIdx = EMBED_SERVERS.findIndex((s) => s.id === server);
+              const nextIdx = (curIdx + 1) % EMBED_SERVERS.length;
+              setServer(EMBED_SERVERS[nextIdx].id);
+            }}
+            className="shrink-0 px-2.5 py-1 rounded-lg bg-[#E50914]/20 hover:bg-[#E50914] text-white hover:text-white border border-[#E50914]/40 text-[11px] font-medium transition-all"
+          >
+            Next Server →
+          </button>
         </div>
 
         {/* Scroll Down to Related / Episodes Arrow Helper */}
@@ -156,3 +187,4 @@ export function CinemaPlayer({
     </div>
   );
 }
+
