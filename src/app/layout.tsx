@@ -6,6 +6,7 @@ import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
 import { PwaInstallPrompt } from "@/components/pwa/PwaInstallPrompt";
 import { SITE_CONFIG } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="pt-16">{children}</main>
         <Footer />
         <PwaInstallPrompt />
+        <Analytics />
       </body>
     </html>
   );
