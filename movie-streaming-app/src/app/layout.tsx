@@ -5,7 +5,6 @@ import "./globals.css";
 import { Navbar } from "@/components/common/Navbar";
 import { Footer } from "@/components/common/Footer";
 import { PwaInstallPrompt } from "@/components/pwa/PwaInstallPrompt";
-import { PushNotificationPrompt } from "@/components/notifications/PushNotificationPrompt";
 import { SITE_CONFIG } from "@/lib/seo";
 
 const outfit = Outfit({
@@ -108,7 +107,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="pt-16">{children}</main>
         <Footer />
         <PwaInstallPrompt />
-        <PushNotificationPrompt />
       </body>
     </html>
   );
