@@ -128,14 +128,13 @@ export function CinemaPlayer({
             </Link>
           )}
 
-          {/* Clean Stream Player with Strict Anti-Popup & Anti-Redirect Sandbox */}
+          {/* Clean Full-Feature Stream Player */}
           <iframe
             ref={iframeRef}
             src={embedUrl}
             className="absolute inset-0 w-full h-full border-0"
             allowFullScreen
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture; accelerometer; gyroscope"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
             referrerPolicy="origin"
             title={title || "CineVault Player"}
             onLoad={() => setLoading(false)}
