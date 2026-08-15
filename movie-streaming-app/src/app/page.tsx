@@ -26,7 +26,10 @@ async function safeFetch<T>(promise: Promise<T>, fallback: T): Promise<T> {
 }
 
 export default async function HomePage() {
-  const apiKey = process.env.NEXT_PUBLIC_TMDB_API_KEY;
+  const apiKey =
+    process.env.NEXT_PUBLIC_TMDB_API_KEY ||
+    process.env.TMDB_API_KEY ||
+    "fb45953dd5ad8136ae4b192a94c84a40";
   const missingKey = !apiKey || apiKey === "your_tmdb_api_key_here";
 
   if (missingKey) {
